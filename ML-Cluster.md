@@ -1,5 +1,7 @@
 Containers must be linked together using ```--link```  
 
+Assuming 3 NICs 192.168.140.[128-130] have added to CoreOS image:  
+
 ```docker run -d --name ml7-1 -h ml7-1 -p 192.168.140.128:8000:8000 -p 192.168.140.128:8001:8001 -p 192.168.140.128:8002:8002 -p 192.168.140.128:8230:8230 -p 192.168.140.128:8231:8231 rlouapre/centos6-ml:7.0-4```  
 
 ```docker run -d --name ml7-2 -h ml7-2 --link ml7-1:ml7-1 -p 192.168.140.129:8000:8000 -p 192.168.140.129:8001:8001 -p 192.168.140.129:8002:8002 -p 192.168.140.129:8230:8230 -p 192.168.140.129:8231:8231 rlouapre/centos6-ml:7.0-4```  
