@@ -28,6 +28,12 @@ coreos:
     - name: mnt-share.mount
       command: start
       content: |
+        [Unit]
+        Description=Mount share from host
+        Requires=vmtoolsd.service
+        Conflicts=umount.target
+        After=vmtoolsd.service
+        Before=local-fs.target umount.target
         [Mount]
         What=//192.168.186.1/Share2
         Where=/mnt/share
